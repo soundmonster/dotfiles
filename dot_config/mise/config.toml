@@ -8,6 +8,7 @@ rust = "stable"
 gleam = "latest"
 coursier = "latest"
 ruby = "latest"
+"github:can1357/oh-my-pi" = "latest"
 
 [settings]
 trusted_config_paths = ["/Users/leonid/Projects/**/mise.toml"]
