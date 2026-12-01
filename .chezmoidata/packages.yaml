@@ -1,69 +1,71 @@
----
 packages:
+  # Homebrew formulae for every host (Homebrew on Linux on the Pi)
+  brews:
+    - age
+    - ast-grep
+    - atuin
+    - awk
+    - bash
+    - bat
+    - bkt
+    - bottom
+    - chezmoi
+    - coreutils
+    - csvlens
+    - curl
+    - difftastic
+    - direnv
+    - dos2unix
+    - duf
+    - dust
+    - eza
+    - fd
+    - fswatch
+    - fzf
+    - gh
+    - git
+    - git-crypt
+    - git-delta
+    - git-lfs
+    - gnupg
+    - grep
+    - hexyl
+    - htop
+    - hwatch
+    - just
+    - lazygit
+    - miller
+    - mise
+    - moreutils
+    - neovim
+    - node
+    - noti
+    - openssl
+    - postgresql
+    - prettyping
+    - pwgen
+    - ripgrep
+    - sheldon
+    - shellharden
+    - starship
+    - stylua
+    - the_silver_searcher
+    - thefuck
+    - tig
+    - timg
+    - tlrc
+    - tree-sitter
+    - tree-sitter-cli
+    - tuicr
+    - typos-cli
+    - usage
+    - uv
+    - watch
+    - zoxide
+    - zsh
   darwin:
     brews:
-      - age
-      - ast-grep
-      - atuin
-      - awk
-      - bash
-      - bat
-      - bkt
-      - bottom
-      - chezmoi
-      - coreutils
-      - csvlens
-      - curl
       - dark-mode
-      - difftastic
-      - direnv
-      - dos2unix
-      - duf
-      - dust
-      - eza
-      - fd
-      - fswatch
-      - fzf
-      - gh
-      - git
-      - git-crypt
-      - git-delta
-      - git-lfs
-      - gnupg
-      - grep
-      - hexyl
-      - htop
-      - hwatch
-      - just
-      - lazygit
-      - miller
-      - mise
-      - moreutils
-      - neovim
-      - node
-      - noti
-      - openssl
-      - postgresql
-      - prettyping
-      - pwgen
-      - ripgrep
-      - sheldon
-      - shellharden
-      - starship
-      - stylua
-      - the_silver_searcher
-      - thefuck
-      - tig
-      - timg
-      - tlrc
-      - tree-sitter
-      - tree-sitter-cli
-      - typos-cli
-      - usage
-      - uv
-      - watch
-      - zoxide
-      - zsh
     casks:
       - font-jetbrains-mono
       # - font-fira-code
@@ -71,21 +73,11 @@ packages:
       - rectangle
       - wezterm
   linux:
-    # Debian Trixie names; atuin, sheldon, tree-sitter and nvim come from
-    # GitHub releases (see .chezmoiexternal.toml.tmpl), apt versions are too old
+    # Homebrew's build prerequisites, plus zsh from apt so it's in /etc/shells for chsh
     apt:
-      - bat
       - build-essential
       - curl
-      - direnv
-      - eza
-      - fd-find
-      - fzf
+      - file
       - git
-      - git-delta
-      - lazygit
-      - ripgrep
-      - tmux
-      - unzip
-      - zoxide
+      - procps
       - zsh

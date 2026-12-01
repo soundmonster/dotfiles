@@ -2,7 +2,7 @@
 #!/bin/bash
 
 brew bundle --file=/dev/stdin <<EOF
-{{ range .packages.darwin.brews -}}
+{{ range concat .packages.brews .packages.darwin.brews | sortAlpha -}}
 brew {{ . | quote }}
 {{ end -}}
 {{ range .packages.darwin.casks -}}
