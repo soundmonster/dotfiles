@@ -264,6 +264,19 @@ if is_mac then
 end
 vim.lsp.enable({ "pyrefly", "ruff" })
 
+if not is_mac then
+  vim.filetype.add({
+    extension = { items = "openhab", things = "openhab", sitemap = "openhab", persist = "openhab" },
+    pattern = { [".*/rules/[^/]*%.rules"] = "openhab", [".*/scripts/[^/]*%.script"] = "openhab" },
+  })
+  vim.lsp.config("openhab", {
+    cmd = vim.lsp.rpc.connect("127.0.0.1", 5007),
+    filetypes = { "openhab" },
+    root_markers = { "services", ".git" },
+  })
+  vim.lsp.enable("openhab")
+end
+
 -- vim.lsp.config("metals", {
 --   filetypes = { "scala", "sbt", "java" },
 --   cmd = { vim.fn.expand("$HOME/Library/Application Support/Coursier/bin/metals") },
