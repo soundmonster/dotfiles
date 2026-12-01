@@ -1,4 +1,16 @@
 README.md
 RectangleConfig.json
 MyDefault Dark.itermcolors
+{{- if ne .chezmoi.os "darwin" }}
+.config/karabiner
+.config/kitty
+.config/ghostty
+.config/wezterm
+.alacritty.yml
+.wezterm.lua
+{{- end }}
+{{- if ne .chezmoi.os "linux" }}
+.local/bin/bat
+.local/bin/fd
+{{- end }}
 
