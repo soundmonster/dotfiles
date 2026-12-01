@@ -257,6 +257,7 @@ vim.lsp.config("elixirls", {
 vim.lsp.enable(elixir_lsp)
 vim.lsp.enable("gleam")
 vim.lsp.enable("rust_analyzer")
+vim.lsp.enable({ "pyrefly", "ruff" })
 
 -- vim.lsp.config("metals", {
 --   filetypes = { "scala", "sbt", "java" },
