@@ -10,7 +10,6 @@ MyDefault Dark.itermcolors
 .wezterm.lua
 {{- end }}
 {{- if ne .chezmoi.os "linux" }}
-.local/bin/bat
-.local/bin/fd
+.local
 {{- end }}
 
