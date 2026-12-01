@@ -1,0 +1,5 @@
+# Point a stable path at the forwarded agent, so shells inside a long-lived
+# tmux session keep working across SSH logins
+if [ -S "$SSH_AUTH_SOCK" ]; then
+  ln -sf "$SSH_AUTH_SOCK" ~/.ssh/ssh_auth_sock
+fi

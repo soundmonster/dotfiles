@@ -76,6 +76,9 @@ alias zp='cd ~/Projects/$(ls -1 ~/Projects | rg "^sbs" | fzf --no-sort --bind=ct
 
 export GPG_TTY=$(tty)
 
+# Forwarded SSH agent via the symlink ~/.ssh/rc keeps current, so it survives tmux reattach
+[[ $OSTYPE != darwin* && -S ~/.ssh/ssh_auth_sock ]] && export SSH_AUTH_SOCK=~/.ssh/ssh_auth_sock
+
 ## Atuin for history
 (( $+commands[atuin] )) && eval "$(atuin init zsh)"
 

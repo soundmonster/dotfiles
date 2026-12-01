@@ -10,3 +10,6 @@ MyDefault Dark.itermcolors
 .wezterm.lua
 {{- end }}
 
+{{- if eq .chezmoi.os "darwin" }}
+.ssh
+{{- end }}
