@@ -7,10 +7,12 @@ if [[ "$PROFILE_STARTUP" == true ]]; then
   setopt xtrace prompt_subst
 fi
 
-homebrew_prefix=/opt/homebrew
-eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+if [[ $OSTYPE == darwin* ]]; then
+  homebrew_prefix=/opt/homebrew
+  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 
-FPATH="$homebrew_prefix/share/zsh/site-functions:${FPATH}"
+  FPATH="$homebrew_prefix/share/zsh/site-functions:${FPATH}"
+fi
 zmodload zsh/complist
 autoload -Uz bashcompinit && bashcompinit
 autoload -Uz compinit && compinit
@@ -20,6 +22,8 @@ path=(
   $HOME/bin
   # Created by `pipx` on 2024-06-04 08:47:56
   $HOME/.local/bin
+  # Neovim release tarball on Linux (see .chezmoiexternal.toml.tmpl)
+  $HOME/.local/opt/nvim/bin
   $path
   /usr/local/bin
   /Applications/Cursor.app/Contents/Resources/app/bin
@@ -32,9 +36,9 @@ export ERL_AFLAGS="-kernel shell_history enabled"
 
 export EDITOR=nvim
 
-source ~/.zsh_aliases
+[[ -r ~/.zsh_aliases ]] && source ~/.zsh_aliases
 unalias ll 2> /dev/null
-export EZA_CONFIG_DIR="$HOME/dotfiles/config/eza"
+export EZA_CONFIG_DIR="$HOME/.config/eza"
 alias vim='nvim'
 alias ls='eza --icons=auto'
 alias ll='eza --long --header --git --group --icons=auto'
@@ -50,14 +54,14 @@ alias dft='git dft'
 # # OPENJDK_PATH="/opt/homebrew/opt/openjdk/bin"
 # export PATH="${PYTHON3_USER_PATH}:${PYTHON3_UNVERSIONED_BIN_PATH}:${OPENJDK_PATH}:${PATH}"
 
-source <(fzf --zsh)
-eval "$(mise activate zsh)"
-eval "$(thefuck --alias)"
-eval "$(direnv hook zsh)"
+(( $+commands[fzf] )) && source <(fzf --zsh)
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+(( $+commands[thefuck] )) && eval "$(thefuck --alias)"
+(( $+commands[direnv] )) && eval "$(direnv hook zsh)"
 
 
 export _ZO_FZF_OPTS="--no-sort --bind=ctrl-z:ignore,btab:up,tab:down --cycle --keep-right --height=45% --info=inline --layout=reverse --tabstop=1 --exit-0"
-eval "$(zoxide init zsh)"
+(( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 alias zp='cd ~/Projects/$(ls -1 ~/Projects | rg "^sbs" | fzf --no-sort --bind=ctrl-z:ignore,btab:up,tab:down --cycle --keep-right --height=45% --info=inline --layout=reverse --tabstop=1 --exit-0)'
 
 # eval "$(zoxide init zsh --no-aliases)"
@@ -71,7 +75,7 @@ alias zp='cd ~/Projects/$(ls -1 ~/Projects | rg "^sbs" | fzf --no-sort --bind=ct
 export GPG_TTY=$(tty)
 
 ## Atuin for history
-eval "$(atuin init zsh)"
+(( $+commands[atuin] )) && eval "$(atuin init zsh)"
 
 ## History file configuration (deprecated, use atuin)
 [ -z "$HISTFILE" ] && HISTFILE="$HOME/.zsh_history"
@@ -85,8 +89,8 @@ bindkey '^v' edit-command-line
 
 ## Custom completions
 
-complete -o nospace -C $(which terraform) terraform
-complete -C $(which aws_completer) aws
+(( $+commands[terraform] )) && complete -o nospace -C $(which terraform) terraform
+(( $+commands[aws_completer] )) && complete -C $(which aws_completer) aws
 
 
 ## History command configuration
@@ -116,7 +120,7 @@ zstyle ':completion:*' complete-options true
 ZSH_TAB_TITLE_ADDITIONAL_TERMS='wezterm|kitty|tmux|ghostty'
 ZSH_TAB_TITLE_CONCAT_FOLDER_PROCESS=true
 ZSH_TAB_TITLE_ONLY_FOLDER=true
-eval "$(sheldon source)"
+(( $+commands[sheldon] )) && eval "$(sheldon source)"
 
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
