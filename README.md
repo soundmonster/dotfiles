@@ -64,6 +64,10 @@ only prefix where its prebuilt bottles work.
    - changes your login shell to `/usr/bin/zsh`
 
    `sudo` asks for your password once at the start.
+
+   Budget about 3.5 GB of disk: about 3 GB for `/home/linuxbrew` and about 250 MB for nvim
+   plugins and parsers. In an arm64 container on an M-series Mac the apply took about
+   4.5 minutes, so expect it to take a good deal longer on a Pi's SD card.
 3. chezmoi is now also installed by Homebrew, so remove the bootstrap copy (`~/.local/bin`
    comes first in `$PATH`):
    ```sh
@@ -78,6 +82,9 @@ only prefix where its prebuilt bottles work.
 - Neovim skips Copilot (and its completion source and statusline parts), nvim-metals and the
   Elixir/Gleam/Rust LSPs. This is controlled by `is_mac` in
   `dot_config/nvim/lua/my/platform.lua`.
+- Neovim connects to openHAB's language server on `127.0.0.1:5007` for `.items`, `.things`,
+  `.sitemap` and `.persist` files, and for `.rules`/`.script` files inside openHAB's `rules/` and
+  `scripts/` folders. openHAB runs this server itself (`services/lsp.cfg`).
 - `dark-mode` and the casks aren't installed.
 - Don't run `:Lazy update` or `:Lazy sync` on Linux: they would rewrite `lazy-lock.json`
   without the Mac-only plugins. Update plugins on the Mac and `chezmoi update` everywhere else.
