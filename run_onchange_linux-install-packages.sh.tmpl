@@ -1,0 +1,15 @@
+{{ if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+set -euo pipefail
+
+sudo apt-get update
+sudo apt-get install -y \
+{{ range .packages.linux.apt -}}
+  {{ . | quote }} \
+{{ end -}}
+;
+
+if [ "$(getent passwd "$USER" | cut -d: -f7)" != /usr/bin/zsh ]; then
+  sudo chsh -s /usr/bin/zsh "$USER"
+fi
+{{ end -}}

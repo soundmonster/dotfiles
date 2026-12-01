@@ -70,3 +70,22 @@ packages:
       # - font-iosevka
       - rectangle
       - wezterm
+  linux:
+    # Debian Trixie names; atuin, sheldon, tree-sitter and nvim come from
+    # GitHub releases (see .chezmoiexternal.toml.tmpl), apt versions are too old
+    apt:
+      - bat
+      - build-essential
+      - curl
+      - direnv
+      - eza
+      - fd-find
+      - fzf
+      - git
+      - git-delta
+      - lazygit
+      - ripgrep
+      - tmux
+      - unzip
+      - zoxide
+      - zsh
