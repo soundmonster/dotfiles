@@ -73,11 +73,12 @@ packages:
       - rectangle
       - wezterm
   linux:
-    # Homebrew's build prerequisites, plus zsh from apt so it's in /etc/shells for chsh
+    # Homebrew's build prerequisites, tmux, and zsh from apt so it's in /etc/shells for chsh
     apt:
       - build-essential
       - curl
       - file
       - git
       - procps
+      - tmux
       - zsh
