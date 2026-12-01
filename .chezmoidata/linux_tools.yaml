@@ -1,7 +1,0 @@
-# Pinned release versions for tools installed from GitHub on linux/arm64.
-# Keep these in line with the Mac's Homebrew versions.
-linux_tools:
-  neovim: "0.12.6"
-  sheldon: "0.8.5"
-  tree_sitter: "0.27.1"
-  atuin: "18.23.0"

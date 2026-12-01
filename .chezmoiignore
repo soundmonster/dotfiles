@@ -9,7 +9,4 @@ MyDefault Dark.itermcolors
 .alacritty.yml
 .wezterm.lua
 {{- end }}
-{{- if ne .chezmoi.os "linux" }}
-.local
-{{- end }}
 

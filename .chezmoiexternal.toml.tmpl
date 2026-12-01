@@ -9,29 +9,3 @@
 {{ end }}
 {{ end }}
 {{ end -}}
-{{ if and (eq .chezmoi.os "linux") (eq .chezmoi.arch "arm64") -}}
-{{ $v := .linux_tools -}}
-[".local/opt/nvim"]
-  type = "archive"
-  url = "https://github.com/neovim/neovim/releases/download/v{{ $v.neovim }}/nvim-linux-arm64.tar.gz"
-  exact = true
-  stripComponents = 1
-
-[".local/bin/sheldon"]
-  type = "archive-file"
-  url = "https://github.com/rossmacarthur/sheldon/releases/download/{{ $v.sheldon }}/sheldon-{{ $v.sheldon }}-aarch64-unknown-linux-musl.tar.gz"
-  path = "sheldon"
-  executable = true
-
-[".local/bin/tree-sitter"]
-  type = "file"
-  url = "https://github.com/tree-sitter/tree-sitter/releases/download/v{{ $v.tree_sitter }}/tree-sitter-linux-arm64.gz"
-  decompress = "gzip"
-  executable = true
-
-[".local/bin/atuin"]
-  type = "archive-file"
-  url = "https://github.com/atuinsh/atuin/releases/download/v{{ $v.atuin }}/atuin-aarch64-unknown-linux-gnu.tar.gz"
-  path = "atuin-aarch64-unknown-linux-gnu/atuin"
-  executable = true
-{{ end -}}
