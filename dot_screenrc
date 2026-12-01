@@ -1,0 +1,2 @@
+# Ctrl-a is taken by WezTerm on the Mac, so use Ctrl-b like tmux
+escape ^Bb
