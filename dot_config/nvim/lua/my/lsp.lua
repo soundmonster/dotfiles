@@ -4,6 +4,7 @@
 -- local cmp = require("cmp")
 local lspkind = require("lspkind")
 local luasnip = require("luasnip")
+local is_mac = require("my.platform").is_mac
 
 -- Set preferred LSP server for Elixir here
 local elixir_lsp = "expert" -- 'expert', 'nextls', 'elixirls' or 'lexical'
@@ -224,18 +225,20 @@ vim.lsp.config("*", {
 
 vim.lsp.config("terraformls", { cmd = { "terraform-ls", "serve", "-log-file /dev/null" } })
 
-vim.lsp.config("elixirls", {
-  filetypes = { "elixir", "eelixir", "heex" },
-  root_markers = { "mix.lock", ".git" },
-  settings = {
-    elixirLS = {
-      suggestSpecs = false,
-      testLenses = false,
-      dialyzerEnabled = false,
-      fetchDeps = false,
+if is_mac then
+  vim.lsp.config("elixirls", {
+    filetypes = { "elixir", "eelixir", "heex" },
+    root_markers = { "mix.lock", ".git" },
+    settings = {
+      elixirLS = {
+        suggestSpecs = false,
+        testLenses = false,
+        dialyzerEnabled = false,
+        fetchDeps = false,
+      },
     },
-  },
-})
+  })
+end
 
 -- vim.lsp.config("expert", {
 --   filetypes = { "elixir", "eelixir", "heex" },
@@ -254,9 +257,11 @@ vim.lsp.config("elixirls", {
 --   settings = {},
 -- })
 
-vim.lsp.enable(elixir_lsp)
-vim.lsp.enable("gleam")
-vim.lsp.enable("rust_analyzer")
+if is_mac then
+  vim.lsp.enable(elixir_lsp)
+  vim.lsp.enable("gleam")
+  vim.lsp.enable("rust_analyzer")
+end
 vim.lsp.enable({ "pyrefly", "ruff" })
 
 -- vim.lsp.config("metals", {

@@ -1,3 +1,4 @@
+local is_mac = require("my.platform").is_mac
 local preferred_theme = "tokyonight"
 -- local preferred_theme = "oasis-starlight"
 local plugins = {
@@ -430,7 +431,7 @@ local plugins = {
   {
     "saghen/blink.cmp",
     -- optional: provides snippets for the snippet source
-    dependencies = { "rafamadriz/friendly-snippets", "fang2hou/blink-copilot" },
+    dependencies = { "rafamadriz/friendly-snippets", { "fang2hou/blink-copilot", enabled = is_mac } },
 
     -- use a release tag to download pre-built binaries
     version = "1.*",
@@ -474,15 +475,16 @@ local plugins = {
       -- Default list of enabled providers defined so that you can extend it
       -- elsewhere in your config, without redefining it, due to `opts_extend`
       sources = {
-        default = { "lsp", "path", "snippets", "buffer", "copilot" },
-        providers = {
+        default = is_mac and { "lsp", "path", "snippets", "buffer", "copilot" }
+          or { "lsp", "path", "snippets", "buffer" },
+        providers = is_mac and {
           copilot = {
             name = "copilot",
             module = "blink-copilot",
             score_offset = 100,
             async = true,
           },
-        },
+        } or nil,
       },
 
       -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
@@ -506,6 +508,7 @@ local plugins = {
   },
   {
     "zbirenbaum/copilot.lua",
+    enabled = is_mac,
     opts = {
       -- disable panel and suggestions, this is handled by copilot-cmp
       suggestion = { enabled = false },
@@ -514,7 +517,7 @@ local plugins = {
     },
   },
   -- { "zbirenbaum/copilot-cmp", config = true },
-  "AndreM222/copilot-lualine",
+  { "AndreM222/copilot-lualine", enabled = is_mac },
   {
     "copilotlsp-nvim/copilot-lsp",
     enabled = false,
@@ -747,6 +750,24 @@ local plugins = {
     "nvim-lualine/lualine.nvim",
     config = function()
       -- local navic = require("nvim-navic")
+      local copilot_components = {}
+      if is_mac then
+        copilot_components = {
+          {
+            "copilot",
+            -- Default values
+            symbols = {
+              spinners = "dots", -- has some premade spinners
+            },
+            show_colors = true,
+            show_loading = true,
+          },
+          {
+            require("my/nes").print_nes_status,
+            on_click = require("my/nes").toggle_nes,
+          },
+        }
+      end
       require("lualine").setup({
         theme = preferred_theme,
         sections = {
@@ -754,47 +775,38 @@ local plugins = {
             "filename",
             -- { navic.get_location, cond = navic.is_available },
           },
-          lualine_x = {
-            {
-              require("noice").api.status.message.get_hl,
-              cond = require("noice").api.status.message.has,
-            },
-            {
-              require("noice").api.status.command.get,
-              cond = require("noice").api.status.command.has,
-              color = { fg = "#ff9e64" },
-            },
-            {
-              require("noice").api.status.mode.get,
-              cond = require("noice").api.status.mode.has,
-              color = { fg = "#ff9e64" },
-            },
-            {
-              require("noice").api.status.search.get,
-              cond = require("noice").api.status.search.has,
-              color = { fg = "#ff9e64" },
-            },
-            {
-              "copilot",
-              -- Default values
-              symbols = {
-                spinners = "dots", -- has some premade spinners
+          lualine_x = vim.list_extend(
+            vim.list_extend({
+              {
+                require("noice").api.status.message.get_hl,
+                cond = require("noice").api.status.message.has,
               },
-              show_colors = true,
-              show_loading = true,
-            },
+              {
+                require("noice").api.status.command.get,
+                cond = require("noice").api.status.command.has,
+                color = { fg = "#ff9e64" },
+              },
+              {
+                require("noice").api.status.mode.get,
+                cond = require("noice").api.status.mode.has,
+                color = { fg = "#ff9e64" },
+              },
+              {
+                require("noice").api.status.search.get,
+                cond = require("noice").api.status.search.has,
+                color = { fg = "#ff9e64" },
+              },
+            }, copilot_components),
             {
-              require("my/nes").print_nes_status,
-              on_click = require("my/nes").toggle_nes,
-            },
-            "encoding",
-            "fileformat",
-            "filetype",
-            {
-              require("my/autoformat").print_autoformat,
-              on_click = require("my/autoformat").toggle_autoformat,
-            },
-          },
+              "encoding",
+              "fileformat",
+              "filetype",
+              {
+                require("my/autoformat").print_autoformat,
+                on_click = require("my/autoformat").toggle_autoformat,
+              },
+            }
+          ),
         },
       })
     end,
@@ -904,7 +916,8 @@ local plugins = {
   },
   {
     "scalameta/nvim-metals",
-    ft = { "scala", "sbt", "java" },
+    enabled = is_mac,
+    ft ={ "scala", "sbt", "java" },
     opts = function()
       local metals_config = require("metals").bare_config()
       metals_config.settings = {
